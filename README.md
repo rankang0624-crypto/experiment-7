@@ -134,7 +134,8 @@ summary(model, input_size=(3, 224, 224))
 
 **对应真实结果截图：** 在 PyCharm 中实际运行模型结构摘要和结果处理程序后的截图，终端显示 ResNet-18 各层输出尺寸、参数量及程序正常退出。
 
-![模型构建与结构摘要的真实运行截图](./pycharm_model_summary.png)
+<img width="1536" height="864" alt="image" src="https://github.com/user-attachments/assets/d4a9dbd3-1f7e-4979-a75c-d1b7908c65de" />
+
 
 主实验使用 ImageNet 预训练权重，并采用较小的学习率 `1e-5` 对整个模型进行微调。为验证迁移学习效果，对比实验分别训练：
 
@@ -159,7 +160,7 @@ for epoch in range(epochs):
 
 **对应真实结果截图：** 主实验前 5 个 Epoch 的真实训练结果，显示实际设备为 RTX 4060 Laptop GPU，训练集为 12000 张，测试集为 2000 张，并逐轮打印测试损失与准确率。
 
-![模型训练代码对应的真实日志截图](./pycharm_main_training.png)
+<img width="1536" height="864" alt="image" src="https://github.com/user-attachments/assets/5d1744c9-567e-46c4-b175-bb4fea8e3a2d" />
 
 ### 4.6 模型测试
 
@@ -189,7 +190,8 @@ print(f"Loss: {avg_loss:.4f}  Acc: {acc:.4f}")
 
 **对应真实结果截图：** 下图是测试循环实际输出到 PyCharm 控制台的日志，包含各 Epoch 的测试损失、测试准确率以及程序退出代码。表中预训练对照组最后一个 Epoch 的测试结果为 `Loss=0.2983, Acc=0.9180`。
 
-![模型测试代码对应的真实日志截图](./pycharm_comparison_training.png)
+<img width="1536" height="864" alt="image" src="https://github.com/user-attachments/assets/cd626b06-dc22-4f55-b247-db84070913de" />
+
 
 ### 4.7 绘制损失与准确率曲线
 
@@ -218,7 +220,8 @@ plt.show()
 
 **对应真实结果截图：** 使用本次主实验 10 个 Epoch 的真实指标生成，最终测试损失为 0.2639，最终测试准确率为 93.00%。
 
- ![损失与准确率代码对应的真实结果图](./resnet18_loss_acc.png)
+<img width="1800" height="720" alt="image" src="https://github.com/user-attachments/assets/e43c0d70-7be6-4ff3-ad5c-8b72669dce47" />
+
 
 ### 4.8 绘制混淆矩阵
 
@@ -247,7 +250,7 @@ plt.show()
 
 **对应真实结果截图：** 使用本次主实验 2000 张测试图像的真实预测结果生成，对角线正确分类样本为 1860 张，总体准确率为 93.00%。
 
-![混淆矩阵代码对应的真实结果图](./resnet18_confusion_matrix.png)
+<img width="1440" height="1080" alt="image" src="https://github.com/user-attachments/assets/9bef04aa-1e2b-45fd-9a53-a7404db0a1ae" />
 
 ### 4.9 迁移学习对比与曲线绘制
 
@@ -298,7 +301,7 @@ plt.show()
 
 **对应真实结果截图：** 使用本次 10% 数据实验的真实指标生成。随机初始化模型最终准确率为 87.80%，ImageNet 预训练模型最终准确率为 91.80%。
 
-![迁移学习对比代码对应的真实结果图](./resnet18_loss_acc_comparison.png)
+<img width="2520" height="900" alt="image" src="https://github.com/user-attachments/assets/360fde8b-9351-4320-af57-fe8a201327cb" />
 
 ## 五、实验结果与分析
 
@@ -397,12 +400,3 @@ plt.show()
 
 在实验过程中，我进一步熟悉了 PyCharm 中配置 Python 环境、运行实验程序、查看模型结构摘要、保存训练日志和分析可视化结果的方法。同时，通过真实混淆矩阵能够定位模型的主要错误来源，而不是只停留在总体准确率上。
 
-后续可从以下方面继续改进：
-
-1. 对输入图像按 ImageNet 的均值和标准差进行归一化，减少训练集与预训练数据之间的分布差异；
-2. 加入随机水平翻转、随机裁剪等数据增强，降低小样本过拟合和指标波动；
-3. 使用更大比例的数据或全部 60000 张训练样本，并增加独立验证集；
-4. 在同一学习率下重复多组随机种子实验，计算均值和标准差，从而更严格地评估预训练的作用；
-5. 尝试冻结特征提取层只训练分类头，或分别采用余弦退火、学习率衰减等策略，比较训练成本与精度。
-
-综上，本次实验完成了 ResNet-18 模型结构分析、FashionMNIST 子集训练测试、损失与准确率可视化、混淆矩阵分析以及预训练/随机初始化对比，达到了实验目的。
